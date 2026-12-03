@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Event Registration System</h1>
+    <p class="subtitle">Manage your events</p>
+
+    <section class="card">
+        <h2 id="formTitle">Add New Event</h2>
+
+        <form id="eventForm">
+            <input type="hidden" id="eventId">
+
+            <label for="title">Event Title</label>
+            <input type="text" id="title"
+                   placeholder="Enter event title" required>
+
+            <label for="location">Location</label>
+            <input type="text" id="location"
+                   placeholder="Enter event location" required>
+
+            <button type="submit" id="submitButton">
+                Add Event
+            </button>
+
+            <button type="button" id="cancelButton" hidden>
+                Cancel
+            </button>
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="card">
+        <h2>Event Statistics</h2>
+
+        <p>Total Events: <strong id="totalEvents">0</strong></p>
+
+        <h3>Events by Location</h3>
+        <ul id="locationStats"></ul>
+    </section>
+
+    <section class="card">
+        <h2>Event List</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody id="eventTableBody">
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

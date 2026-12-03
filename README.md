@@ -1,140 +1,89 @@
-# Event Registration API
+# Laboratory Work 10 — Frontend, Backend, Database and Docker Integration
 
-## Laboratory Work 8
-Spring Data JPA and PostgreSQL
+## Project Description
 
-## Description
-A REST API for managing university events.
-The application supports creating, reading, updating,
-deleting and searching events using a PostgreSQL database.
+The Event Registration System is a web application for managing events using Spring Boot, PostgreSQL, Docker, HTML, CSS, and JavaScript.
 
 ## Technologies
+
 - Java 21
 - Spring Boot
 - Spring Data JPA
-- Hibernate
-- PostgreSQL
+- PostgreSQL 16
+- Docker
 - Gradle
-- Postman
-- pgAdmin 4
+- HTML, CSS, JavaScript
 
-## Database Setup
+## Features
 
-1. Install PostgreSQL and pgAdmin 4.
-2. Create a database named event_db.
-3. Set the DB_USER and DB_PASSWORD environment variables.
-4. Run the application.
+- Create, view, update, and delete events.
+- Display the total number of events.
+- Display event statistics by location.
+- Client-side and server-side validation.
+- Error handling.
+- Persistent database storage using Docker Volume.
 
-Database URL:
+## Setup and Run
 
-    jdbc:postgresql://localhost:5432/event_db
+1. Start Docker Desktop.
 
-The events table is created automatically by Hibernate.
+2. Create a local `docker.local.env` file:
 
-## Configuration
+```env
+POSTGRES_DB=event_db
+POSTGRES_USER=event_user
+POSTGRES_PASSWORD=your_password
+```
 
-The application.properties file contains:
+3. Create a Docker volume:
 
-    spring.datasource.url=jdbc:postgresql://localhost:5432/event_db
-    spring.datasource.username=${DB_USER}
-    spring.datasource.password=${DB_PASSWORD}
-    spring.jpa.hibernate.ddl-auto=update
+```bash
+docker volume create event_pgdata
+```
 
-The update option is used for development purposes only.
-Database credentials are not stored in the repository.
+4. Create and start the PostgreSQL container:
 
-## How to Run
+```bash
+docker run -d --name event-postgres --env-file docker.local.env -p 127.0.0.1:5433:5432 -v event_pgdata:/var/lib/postgresql/data postgres:16
+```
 
-Requirements:
-- JDK 21
-- Running PostgreSQL server
+If the container already exists, use:
 
-For Windows PowerShell:
+```bash
+docker start event-postgres
+```
 
-    $env:DB_USER="postgres"
-    $env:DB_PASSWORD=Read-Host "PostgreSQL password"
-    .\gradlew.bat bootRun
+5. Configure the application environment variables:
 
-For Linux or macOS:
+```env
+DB_USER=event_user
+DB_PASSWORD=your_password
+```
 
-    export DB_USER=postgres
-    read -rs DB_PASSWORD
-    export DB_PASSWORD
-    ./gradlew bootRun
+6. Run the Spring Boot application using IntelliJ IDEA or the Gradle Wrapper.
 
-Base URL: http://localhost:9090
+7. Open the application:
 
-## Application Architecture
+http://localhost:8080/index.html
 
-Controller -> Service -> Repository -> PostgreSQL
-
-- RegistrationController handles HTTP requests.
-- EventService contains business logic.
-- EventRepository extends JpaRepository.
-- Event represents the database entity.
-
-Constructor dependency injection is used.
-
-## API Endpoints
+## REST API
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/hello | Welcome message |
-| GET | /api/info | Application information |
+|---|---|---|
 | GET | /api/events | Get all events |
-| GET | /api/events/{id} | Get event by ID |
-| GET | /api/events?title=quiz | Search by title |
 | POST | /api/events | Create an event |
 | PUT | /api/events/{id} | Update an event |
 | DELETE | /api/events/{id} | Delete an event |
 
-## JSON Request Example
+## Testing
 
-    {
-      "title": "Python Workshop",
-      "location": "Room 305"
-    }
+- CRUD operations
+- PostgreSQL database records
+- Data persistence after restart
+- Event statistics
+- Empty input validation
+- Server connection error handling
 
-## HTTP Status Codes
+## Security
 
-- 200 OK
-- 201 Created
-- 204 No Content
-- 400 Bad Request
-- 404 Not Found
-
-## Validation and Search
-
-- Title and location cannot be empty or missing.
-- Event IDs are generated automatically.
-- Client-provided IDs are ignored when creating events.
-- Unknown event IDs return 404 Not Found.
-- Search supports partial and case-insensitive matching.
-- Search without matching results returns an empty list.
-
-## Data Storage
-
-Events are stored in the PostgreSQL database.
-
-Table: events
-
-| Column | Type | Description |
-|--------|------|-------------|
-| id | BIGINT | Primary key |
-| title | VARCHAR | Event title |
-| location | VARCHAR | Event location |
-
-Data remains available after restarting the application.
-
-## Database Verification
-
-    SELECT id, title, location FROM events;
-
-## Conclusion
-
-The application implements REST CRUD operations
-using Spring Boot, Spring Data JPA and PostgreSQL.
-The previous ArrayList storage was replaced with
-persistent database storage. The application supports
-validation, searching, automatic ID generation
-and appropriate HTTP status codes.
+Database credentials are stored locally using environment variables. The `docker.local.env` file must not be committed to GitHub.
